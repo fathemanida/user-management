@@ -13,7 +13,6 @@ export const registerUser = async (userData) => {
 }
 
 export const loginUser = async (userData) => {
-  console.log('Sending login data:', userData)
   try {
     const response = await axios.post(API_URL + "login", userData)
     return response.data

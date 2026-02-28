@@ -521,9 +521,6 @@ const AdminDashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      console.log("Admin info:", adminInfo);
-      console.log("Admin token:", adminInfo?.token);
-
       const { data } = await axios.get("http://localhost:5000/admin/users", {
         headers: { Authorization: "Bearer " + (adminInfo?.token || "") },
       });

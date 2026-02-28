@@ -90,5 +90,40 @@ const authSlice = createSlice({
   }
 })
 
+
+const slice=createSlice({
+  name:"haha",
+  initialState,
+  reducers:{
+    logout:(state)=>{
+      state.user=null
+      localStorage.removeItem("user")
+    },
+    update:(state,action)=>{
+      state.user=action.payload;
+      localStorage.setItem("user",JSON.stringify(action.payload))
+    }
+  },
+  extraReducers:(builder)=>{
+    builder
+    .addCase(register.pending,(state)=>{
+      state.isLoading=true
+    })
+    
+    .addCase(register.fulfilled,(state)=>{
+      state.isLoading=false,
+      state.isSuccess=true,
+      state.user=null
+      localStorage.removeItem("user")
+    })
+
+    .addCase(register.rejected,(state,action)=>{
+    state.isLoading=false
+    state.isError=true
+    state.message=action.payload??"registrtion failed"
+    })
+  }
+})
+
 export const { logout, updateUser } = authSlice.actions
 export default authSlice.reducer
